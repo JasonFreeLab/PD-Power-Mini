@@ -9,6 +9,8 @@
     <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square" alt="Version 1.0.0">
     <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="Apache-2.0">
     <img src="https://img.shields.io/badge/tests-48%20passed-brightgreen?style=flat-square" alt="48 tests passed">
+    <img src="https://github.com/JasonFreeLab/PD-Power-Mini/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI">
+    <img src="https://github.com/JasonFreeLab/PD-Power-Mini/actions/workflows/release.yml/badge.svg" alt="Release">
   </p>
   <p>纯 Rust · 单文件原生界面 · 完全离线 · Windows / Linux / WSL</p>
 </div>
@@ -30,6 +32,7 @@ PD Power Mini 是 WeAct Studio PD Power Mini 可调电源的桌面控制台，�
 - [命令行](#命令行)
 - [配置与数据](#配置与数据)
 - [构建](#构建)
+- [CI/CD 与发布](#cicd-与发布)
 - [测试与开发](#测试与开发)
 - [项目结构](#项目结构)
 - [上游与差异](#上游与差异)
@@ -222,6 +225,31 @@ cargo test
 
 </details>
 
+## CI/CD 与发布
+
+仓库内置 GitHub Actions 自动化：
+
+- `.github/workflows/ci.yml`：push 到 `master` / `main` 或 Pull Request 时，在 Ubuntu 22.04 与 Windows 上运行 `cargo test --locked`、`cargo build --release --locked`，并编译 `real_device_probe` 示例。
+- `.github/workflows/release.yml`：推送 `v*` tag 时自动执行：
+  1. 校验 tag 版本与 `Cargo.toml` 的 `version` 一致；
+  2. 构建 Linux x86_64 发布包与 Windows x64 便携包；
+  3. 使用 Inno Setup 生成 Windows 安装包（版本号由 tag 注入）；
+  4. 生成 `SHA256SUMS.txt` 并创建 GitHub Release。
+
+发布新版本时，先确保 `Cargo.toml` 的 `version` 与 tag 一致（例如 `1.1.0`），然后推送 tag：
+
+```bash
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+也可以在 GitHub Actions 页面手动运行 `Release` 工作流并填写一个已存在的 tag。Release 附件包括：
+
+- `PD-Power-Mini-<version>-linux-x86_64.tar.gz`
+- `PD-Power-Mini-<version>-windows-x64.zip`
+- `PDPowerMini-Setup-<version>.exe`
+- `SHA256SUMS.txt`
+
 ## 测试与开发
 
 ```bash
@@ -270,6 +298,7 @@ PD-Power-Mini/
 ├── assets/           # 图标与多语言字典
 ├── tests/fixtures/   # 官方 .fpk 测试样本
 ├── tools/            # 引导脚本、真机测试探针与 Windows 辅助工具
+├── .github/          # GitHub Actions CI 与发布工作流
 ├── build.bat         # Windows 一键构建
 ├── build.sh          # Linux / WSL 一键构建
 ├── installer.iss     # Inno Setup 安装包脚本

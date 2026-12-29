@@ -2,7 +2,9 @@
 ; 构建：ISCC.exe installer.iss
 
 #define MyAppName "PD Power Mini"
+#ifndef MyAppVersion
 #define MyAppVersion "1.0.0"
+#endif
 #define MyAppExeName "pd-power-mini.exe"
 #define MyAppPublisher "local build"
 
