@@ -1,0 +1,13 @@
+﻿# 编译产物
+/target
+/dist
+/release
+# Windows 打包/工具链二进制（体积大、平台专用）
+/tools/mingw64-bin/
+*.exe
+*.dll
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
